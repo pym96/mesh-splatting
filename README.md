@@ -90,6 +90,16 @@ Alternatively, you can run the full evaluation without slurm by using the follow
 python full_eval.py --mipnerf360 <path_to_mipnerf360> --output_path <path_to_save>
 ```
 
+For local multi-session benchmarking without Slurm, the repo also provides:
+
+```bash
+CUDA_VISIBLE_DEVICES=2 bash bash_scripts/run_tandt_local.sh bench_mesh /data/public/wrt/vision/pjx/dataset/colmap_tandt_db/tandt
+CUDA_VISIBLE_DEVICES=2 bash bash_scripts/run_db_local.sh bench_mesh /data/public/wrt/vision/pjx/dataset/colmap_tandt_db/db
+CUDA_VISIBLE_DEVICES=3 bash bash_scripts/run_m360_local.sh bench_mesh /data/public/wrt/vision/pjx/dataset/360_v2
+```
+
+These local scripts run `train.py`, `render.py`, `metrics.py`, and then write `benchmark_summary.json/.md` through `tools/aggregate_benchmark.py`.
+
 ### Normal supervision
 If you want to use supervised normals, you must first extract them:
 
