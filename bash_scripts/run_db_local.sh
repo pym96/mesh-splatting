@@ -17,7 +17,7 @@ cd "${REPO_ROOT}"
 
 for scene in drjohnson playroom; do
   if [ -d "${DATASET_ROOT}/${scene}" ]; then
-    bash bash_scripts/local_eval_scene.sh "${RUN_NAME}" "${scene}" "${DATASET_ROOT}/${scene}"
+    bash bash_scripts/local_eval_scene.sh "${RUN_NAME}" "${scene}" "${DATASET_ROOT}/${scene}" --indoor
   else
     echo "[mesh-local] skip ${scene}: ${DATASET_ROOT}/${scene} not found"
   fi
